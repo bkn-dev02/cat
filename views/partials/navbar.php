@@ -54,6 +54,15 @@ $currentPage = $_GET['url'] ?? '';
                         <span>Ujian</span>
                     </a>
                 </li>
+                <?php if ($user['role'] === 'siswa'): ?>
+                    <li class="nav-item">
+                        <a class="nav-link <?= strpos($currentPage, 'exam-history') !== false ? 'active' : '' ?>"
+                            href="<?= config('app_url') ?>/exam-history">
+                            <i class="fas fa-history"></i>
+                            <span>Riwayat Ujian</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
                 <?php if ($user['role'] !== 'siswa'): ?>
                     <li class="nav-item">
                         <a class="nav-link <?= strpos($currentPage, 'admin/cekSiswa') !== false ? 'active' : '' ?>"
