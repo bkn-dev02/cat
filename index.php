@@ -76,6 +76,7 @@ $params = array_slice($parts, 2);
 // Handle camelCase controller names (e.g. questionGroup -> QuestionGroupController)
 $controllerMap = [
     'questiongroup' => 'QuestionGroupController',
+    'exam-history' => 'ExamHistoryController',
 ];
 $controllerKey = strtolower($parts[0] ?? '');
 if (isset($controllerMap[$controllerKey])) {

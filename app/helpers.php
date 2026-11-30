@@ -36,6 +36,23 @@ function asset_url(string $path = ''): string {
     return app_path_url('assets/' . ltrim($path, '/'));
 }
 
+function resolveFileUrl(string $path): string {
+    $path = trim($path);
+    if ($path === '') return '';
+
+    if (preg_match('#^https?://#i', $path)) {
+        return $path;
+    }
+
+    // Buang prefix "/public" karena itu document root, bukan bagian URL
+    $path = preg_replace('#^/?public/#', '/', $path);
+
+    // Pastikan diawali satu slash
+    $path = '/' . ltrim($path, '/');
+
+    return rtrim(config('app_url'), '/') . $path;
+}
+
 function db() {
     static $pdo = null;
     if ($pdo === null) {

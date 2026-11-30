@@ -1,17 +1,28 @@
 <?php
 $user = auth();
 $currentPage = $_GET['url'] ?? '';
+
+$isHistory = strpos($currentPage, 'exam-history') !== false;
+$isExam    = strpos($currentPage, 'exam') !== false && !$isHistory && !$isMonitor;
 ?>
 <script>
     // Set MathJax config only if not already configured by the page
     if (typeof window.MathJax === 'undefined') {
         window.MathJax = {
             tex: {
-                inlineMath: [['\\(', '\\)'], ['$', '$']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                inlineMath: [
+                    ['\\(', '\\)'],
+                    ['$', '$']
+                ],
+                displayMath: [
+                    ['$$', '$$'],
+                    ['\\[', '\\]']
+                ],
                 processEscapes: true,
                 processEnvironments: true,
-                packages: { '[+]': ['ams'] }
+                packages: {
+                    '[+]': ['ams']
+                }
             },
             options: {
                 skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
@@ -48,21 +59,22 @@ $currentPage = $_GET['url'] ?? '';
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= strpos($currentPage, 'exam') !== false && strpos($currentPage, 'exam/monitor') === false ? 'active' : '' ?>"
-                        href="<?= config('app_url') ?>/exam">
+                    <a class="nav-link <?= $isExam ? 'active' : '' ?>" href="<?= config('app_url') ?>/exam">
                         <i class="fas fa-file-alt"></i>
                         <span>Ujian</span>
                     </a>
                 </li>
+
+                <!-- Menu khusus siswa: Riwayat Ujian -->
                 <?php if ($user['role'] === 'siswa'): ?>
                     <li class="nav-item">
-                        <a class="nav-link <?= strpos($currentPage, 'exam-history') !== false ? 'active' : '' ?>"
-                            href="<?= config('app_url') ?>/exam-history">
+                        <a class="nav-link <?= $isHistory ? 'active' : '' ?>" href="<?= config('app_url') ?>/exam-history">
                             <i class="fas fa-history"></i>
                             <span>Riwayat Ujian</span>
                         </a>
                     </li>
                 <?php endif; ?>
+
                 <?php if ($user['role'] !== 'siswa'): ?>
                     <li class="nav-item">
                         <a class="nav-link <?= strpos($currentPage, 'admin/cekSiswa') !== false ? 'active' : '' ?>"
@@ -214,7 +226,7 @@ $currentPage = $_GET['url'] ?? '';
 
     /* Mencegah konten tertutup navbar yang fixed */
     body {
-        padding-top: 72px; 
+        padding-top: 72px;
     }
 
     .fixed-top-navbar {
@@ -247,7 +259,7 @@ $currentPage = $_GET['url'] ?? '';
 
     .navbar-nav {
         gap: 0.15rem;
-        flex-wrap: nowrap; 
+        flex-wrap: nowrap;
     }
 
     .nav-item {
@@ -408,6 +420,7 @@ $currentPage = $_GET['url'] ?? '';
             opacity: 0;
             transform: translateY(-8px) scale(0.98);
         }
+
         to {
             opacity: 1;
             transform: translateY(0) scale(1);
@@ -495,7 +508,7 @@ $currentPage = $_GET['url'] ?? '';
     }
 
     .navbar-toggler:hover {
-        background: rgba(0,0,0,0.05);
+        background: rgba(0, 0, 0, 0.05);
     }
 
     .navbar-toggler:focus {
@@ -512,12 +525,15 @@ $currentPage = $_GET['url'] ?? '';
             min-width: 62px;
             padding: 0.4rem 0.4rem !important;
         }
+
         .nav-link i {
             font-size: 1.05rem;
         }
+
         .nav-link span {
             font-size: 0.7rem;
         }
+
         .user-name {
             max-width: 100px;
         }
@@ -527,7 +543,7 @@ $currentPage = $_GET['url'] ?? '';
         body {
             padding-top: 64px;
         }
-    
+
         .fixed-top-navbar {
             position: fixed;
             top: 0;
@@ -537,7 +553,7 @@ $currentPage = $_GET['url'] ?? '';
             padding: 0;
             z-index: 1030;
         }
-    
+
         .fixed-top-navbar .container {
             display: flex;
             align-items: center;
@@ -545,7 +561,7 @@ $currentPage = $_GET['url'] ?? '';
             min-height: 64px;
             position: relative;
         }
-    
+
         .navbar-collapse {
             position: absolute;
             top: 100%;
@@ -560,13 +576,13 @@ $currentPage = $_GET['url'] ?? '';
             padding: 1rem;
             margin: 0;
         }
-    
+
         .navbar-nav {
             margin-top: 0;
             gap: 0.4rem;
             flex-wrap: wrap;
         }
-    
+
         .nav-link {
             flex-direction: row;
             padding: 0.65rem 0.75rem !important;
@@ -575,7 +591,7 @@ $currentPage = $_GET['url'] ?? '';
             justify-content: flex-start;
             border: 1px solid var(--border);
         }
-    
+
         .nav-link i {
             margin-bottom: 0;
             margin-right: 0.75rem;
@@ -583,23 +599,23 @@ $currentPage = $_GET['url'] ?? '';
             width: 20px;
             text-align: center;
         }
-    
+
         .nav-link span {
             font-size: 0.9rem;
             text-align: left;
             letter-spacing: 0;
         }
-    
+
         .user-dropdown-wrap {
             margin-top: 1rem;
             width: 100%;
         }
-    
+
         .user-trigger {
             width: 100%;
             justify-content: space-between;
         }
-    
+
         .user-dropdown-menu {
             position: static;
             box-shadow: none;
@@ -608,23 +624,24 @@ $currentPage = $_GET['url'] ?? '';
             margin-top: 0.5rem;
         }
     }
-    
+
     @media (max-width: 991px) and (min-width: 576px) {
         .navbar-nav {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 0.5rem;
         }
-    
+
         .navbar-nav .nav-item {
             width: 100%;
         }
     }
-    
+
     @media (max-width: 575px) {
         .navbar-collapse {
             padding: 0.85rem;
         }
+
         .nav-link {
             font-size: 0.85rem;
             padding: 0.6rem 0.65rem !important;
